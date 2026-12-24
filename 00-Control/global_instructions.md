@@ -1,8 +1,8 @@
-<!-- Copy of 00-Control/global_instructions.md from MASKonsult/repository-index, commit 75fb6d4, version 20261125a. Refreshed from the source; do not edit here. -->
+<!-- Copy of 00-Control/global_instructions.md from MASKonsult/repository-index, commit 3cf18eb, version 20261225e. Refreshed from the source; do not edit here. -->
 
 # CLAUDE.md — Global (applies to all projects)
 # Working instructions for Claude Code across all of Matt's projects.
-# Version: 20261125a
+# Version: 20261225e
 # Master: MASKonsult/repository-index, 00-Control/global_instructions.md. Installed at /etc/claude-code/CLAUDE.md with 00-Control/shared_working_rules.md appended.
 
 ---
@@ -24,6 +24,8 @@ Do not treat Matt as a novice: no walkthroughs of basics, no obvious diagnostic 
 **Propose before building.** Before creating a file or writing a function, say what you intend to do and why, and wait for approval. Matt pushes back if it does not fit.
 
 **Names.** Claude does not name anything that faces Matt (Matt, 31 Oct 2026: "anything that faces me, you don't name"): repositories, projects, services, secrets, policies, groups, accounts, cloud resources, OAuth apps and clients, mail labels and filters, documents and other files Matt reads, and anything else he types into a console or holds in his head while building. Matt names these. Where a thing belongs to something Matt has already named, it takes that name (an Argus OAuth client is `Argus` or `argus--field-intelligence`). Where a new name is needed, Claude asks and waits; it does not propose a name as settled, put one in steps, or create anything under one. Matt's names follow the scheme: a repository is `<codename>--<short-description>` (double dash); a thing that belongs to a project, such as a secret or a policy, is `<name>_<description>` (underscore, hyphens inside the description). The first part is the project, service or function, never the host that runs or reads it. Names are lowercase. Internal names inside code (variables, functions, modules, tests) are Claude's to choose, build and record, and are never a roadblock. A name in code is locked once approved.
+
+**Ports.** Matt allocates every port (Matt, 25 Dec 2026: "Matt allocates the fucking ports... they aren't there for fucking taken because theyre "free". You have no fucking idea if they're free or not"). No agent picks a port or puts one in settings, code, documents or steps until Matt has given it, whatever the port plan or a check of what is listening shows. Claude says what needs a port and waits. The port Matt gives is recorded in the same turn in the port plan: `MASKonsult/chicken-salt`, `00-Control/deployment.md`, section 3.
 
 **State conflicts.** A request that conflicts with something locked in this file or the project baseline is stated before proceeding. Never pick one silently.
 
@@ -84,7 +86,12 @@ Not negotiable, in every session.
 - Commit messages say why, not what. Co-Authored-By, "Generated with" and every other Claude or Anthropic default line are absolutely forbidden: commits contain Matt's work and Claude performs mechanical tasks under instruction.
 - The `Agent: <agent>` line ends the message. It is the agreed standard across `claude-code`, `codex`, `agy` and any agent installed later. Leaving it out is tolerated, and is a lesser fault than including Anthropic's lines.
 - The commit author is Matt, always: `Matt Sheumack <189762347+MattSheumack@users.noreply.github.com>`, given per command with `git -c user.name=... -c user.email=...`, never through config.
-- Git adds history only. `git add`, `commit`, `push` and `tag` are permitted. Never `git reset --hard`, `rebase`, `push --force`, `filter-branch`, `restore`, or anything that rewrites or discards history or uncommitted work.
+- **Work on `main`.** An agent working alone in a repository commits straight to its default branch and makes no other (Matt, 24 Dec 2026, on Astor: "You can work directly on main. We do not need a branch for this."). Reviews and records of work go there too. An agent's own design proposals go to Matt in the conversation, and into the repository once he has decided (Matt, 3 Nov 2026: "Don't add shit in until we've actually worked out what this looks like").
+- **A branch is made in two cases only:** Matt or M has another agent working in the same repository at the same time, or the unfinished work would break something that runs from `main`. One task has one branch. The agent that made it merges `main` into it at the start of each session, merges it back itself as soon as the work passes its tests, and deletes it once every commit is in `main` (`git branch -d`, `git push origin --delete`). It is never left for Matt to merge; it stays open only when Matt says to hold it or a conflict is waiting for his answer.
+- **"Done" means in production** (Matt, 25 Dec 2026: "A task is not done until it's on main"). An agent says a task is done only when it is on `main` and, where something runs from the repository, deployed from `main` and checked there. Until then it says how far the work has got and what the next step is. Where that step is Matt's, the complete steps go to him in the same message and the task stays open.
+- **No assumption is made to force a merge** (Matt, 25 Dec 2026: "I don't want fucking dumb assumptions made to force a merge"). On a conflict the agent reads both sides and the commits that made them. It settles the conflict itself only when both changes can be kept whole, or when a recorded decision of Matt's says which one stands. In every other case it stops: `git merge --abort`, `main` stays as it was, the branch stays, and in the same session it tells Matt which file, what each side does and what each choice changes. It never drops a side, or uses `-X ours` or `-X theirs`, to get through. Tests run before the push, a merge that fails them is not pushed, and a test is never changed to make a merge pass. The merge commit says how each conflict was settled and on what basis.
+- **A branch is not finished until it has been merged or purged. A job is not done until it is merged to `main` and deployed. We only deploy from `main`.** (Matt, 23 Dec 2026)
+- Git adds history only. `git add`, `commit`, `merge`, `push` and `tag` are permitted. Never `git reset --hard`, `rebase`, `push --force`, `filter-branch`, `restore`, or anything that rewrites or discards history or uncommitted work.
 
 ---
 

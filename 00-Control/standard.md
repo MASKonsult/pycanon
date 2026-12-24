@@ -1,4 +1,4 @@
-<!-- Copy of repository_standard.md from MASKonsult/repository-index, commit 75fb6d4, version 20261125a. Refreshed from the source; do not edit here. -->
+<!-- Copy of repository_standard.md from MASKonsult/repository-index, commit 3cf18eb, version 20261225c. Refreshed from the source; do not edit here. -->
 
 # Repository standard
 
@@ -10,7 +10,7 @@ user does not need.
 
 ## Directory convention
 
-Standard version: `20261125a` (`YYYYMMDD` followed by a lowercase letter: `a` for the
+Standard version: `20261225c` (`YYYYMMDD` followed by a lowercase letter: `a` for the
 first version on a date, then `b`, `c`; raised whenever this standard changes, so the latest
 version sorts last).
 
@@ -80,8 +80,13 @@ Rules for specific places:
 
 - **Remote:** `origin`, over SSH (`git@github.com:<owner>/<repo>.git`). Push
   identity comes from the SSH key, not from the `gh` CLI's active account.
-- **Branches:** `main` is the default branch. Work on a task branch and push it;
-  Matt merges to `main`.
+- **Branches:** `main` is the default branch, and work is done on it. A branch is made only when Matt or M has
+  another agent working in the repository at the same time, or when unfinished work would break something that
+  runs from `main`; the agent that made it merges it and deletes it. A task is not done until it's on `main`
+  (Matt, 25 Dec 2026). No assumption is made to force a merge: a conflict that changes what something does
+  stops the merge and goes to Matt. In full: `global_instructions.md`, section 5.
+  A branch is not finished until it has been merged or purged.
+  A job is not done until it is merged to `main` and deployed. We only deploy from `main` (Matt, 23 Dec 2026).
 - **Other people's branches:** a fork's `upstream` remote and its branches belong to someone else and are never merged, cleaned up or counted as ours; only branches on `origin` are ours. Matt, 19 Nov 2026: "upstream shit we don't do. We don't do other people's... PyCanon's not mine, dude. It's all my own."
 - **Commits:** manual, at logical checkpoints. Commit messages describe *why*,
   not *what*. Co-Authored-By, "authored by", "Generated with" and every other Claude or
